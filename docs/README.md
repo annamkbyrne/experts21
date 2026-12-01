@@ -20,6 +20,7 @@ An online-first membership community and events company that empowers **Black wo
 | 8 | Biggest risks | [08-risks.md](08-risks.md) | **#1: *Fearless Fund* (11th Cir., binding in FL). Race-restricted paid programs, contests and grants are legally risky.** Use "centered, not restricted" eligibility. Also: event over-reliance, sponsor pullback, churn, hurricanes. |
 | 9 | Expert roster & skills | [expert-roster.md](expert-roster.md) | 33 agents (31 experts + orchestrator + team-architect meta agent) and 42 skills, mapped to the Claude Code subagents in `.claude/agents/` and skills in `.claude/skills/`. See `CLAUDE.md` for how to use the team. |
 | 10 | How to talk to your experts | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example team prompts, how to ask one expert, how to ask the whole team, and how to change the team. |
+| 11 | Agent brains & personalities | [agent-brains.md](agent-brains.md) | Each agent's model (opus / sonnet / haiku) and why, plus its first name, voice and working style. Agents also read their own `knowledge/<agent-name>/` folder before answering. |
 
 ## Top 5 decisions this research points to
 

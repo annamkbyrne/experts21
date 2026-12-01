@@ -54,7 +54,7 @@ for d in sorted(os.listdir(SK)) if os.path.isdir(SK) else []:
     skills[d] = data
 
 # ---- agents
-agents, used = {}, {}
+agents, used, personas = {}, {}, {}
 for f in sorted(os.listdir(AG)) if os.path.isdir(AG) else []:
     if not f.endswith(".md"): continue
     p = os.path.join(AG, f)
@@ -73,6 +73,15 @@ for f in sorted(os.listdir(AG)) if os.path.isdir(AG) else []:
             errors.append(f"agent {n}: skill '{s}' sets disable-model-invocation and can't be preloaded")
         used.setdefault(s, []).append(n)
     if not re.search(r"Roster ID: [A-Z]+-\d+", body): warns.append(f"agent {n}: body lacks 'Roster ID:' line")
+    if data.get("model") not in ("opus", "sonnet", "haiku", "inherit") and not str(data.get("model", "")).startswith("claude-"):
+        errors.append(f"agent {n}: model must be opus, sonnet, haiku, inherit or a claude-* ID (got {data.get('model')!r})")
+    if not os.path.isfile(os.path.join(ROOT, "knowledge", n, "README.md")):
+        errors.append(f"agent {n}: missing knowledge/{n}/README.md")
+    if f"knowledge/{n}/" not in body:
+        errors.append(f"agent {n}: instructions don't tell it to read knowledge/{n}/")
+    fn = re.search(r"\*\*Name:\*\* ([^.\n]+)\.", body)
+    if not fn: warns.append(f"agent {n}: no persona '**Name:**' line")
+    else: personas.setdefault(fn.group(1).strip(), []).append(n)
     if n not in COORDINATORS:
         dis = as_list(data.get("disallowedTools"))
         if "Agent" not in dis: warns.append(f"agent {n}: experts should disallow the Agent tool")
@@ -102,6 +111,15 @@ for n in agents:
 for s in skills:
     if s not in roster: warns.append(f"docs/expert-roster.md: no mention of skill '{s}'")
 
+for first, owners in personas.items():
+    if len(owners) > 1: errors.append(f"persona name '{first}' used by {owners}")
+brains = read(os.path.join(ROOT, "docs", "agent-brains.md"))
+kn_index = read(os.path.join(ROOT, "knowledge", "README.md"))
+for n, data in agents.items():
+    if f"`{n}`" not in brains: warns.append(f"docs/agent-brains.md: missing agent '{n}'")
+    elif data.get("model") and f"**{data['model']}**" not in [l for l in brains.splitlines() if l.startswith("|") and f"`{n}`" in l][0]:
+        warns.append(f"docs/agent-brains.md: model for '{n}' doesn't match its file ({data['model']})")
+    if f"`{n}/`" not in kn_index: warns.append(f"knowledge/README.md: missing folder '{n}/'")
 total_desc = sum(len(a.get("description", "")) for a in agents.values())
 if total_desc > 50_000: warns.append(f"agent descriptions total {total_desc} chars; keep under the 15K-token budget")
 

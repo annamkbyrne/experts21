@@ -132,6 +132,10 @@ The team-architect updates the agent and skill files, the roster, and `CLAUDE.md
 
 ---
 
+## 5. Give an expert its own documents
+
+Every agent has a knowledge folder, `knowledge/<agent-name>/`, and reads it **before every answer**. Drop role-specific material there, such as venue quotes for `events-producer`, a CPA's email for `tax-accounting-advisor`, or sponsor decks for `sponsorship-sales-lead`. The expert will use it next time. Each folder's `README.md` lists what belongs there. Agents also have names and personalities (Patricia the CFO, Jasmine the events producer…) and a model suited to their work. See [agent-brains.md](agent-brains.md). You can address them by role or by name: "Ask Patricia, the cfo-financial-modeler…"
+
 ## Good to know
 - **The experts give advice; they don't act.** They don't publish, email, sign, pay, or file anything, and legal and tax answers are research, not professional advice. Check those with an attorney or CPA.
 - **Saving answers:** answers appear in the chat. To keep one, say "Save that answer to `docs/decisions/…`", or ask the `analytics-ai-automation-engineer` to record the decision in `docs/`.

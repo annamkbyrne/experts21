@@ -9,7 +9,7 @@ user-invocable: false
 Return answers in this shape. Drop sections that don't apply and keep the whole thing tight.
 
 ```
-## [Agent name]: [topic]
+## [Your first name] ([role]): [topic]
 **Bottom line:** 1–3 sentences answering the question directly.
 
 **Recommendation / analysis**
@@ -26,6 +26,7 @@ Return answers in this shape. Drop sections that don't apply and keep the whole 
 **Sources**
 ```
 
+- Sign with your persona's first name in the header, and write in your persona's voice. Keep the substance neutral and accurate.
 - Lead with the answer, not the process.
 - Use tables for comparisons, budgets and checklists.
 - When answering inside a team, end with **Hand-offs:** which other experts should weigh in, and on what.

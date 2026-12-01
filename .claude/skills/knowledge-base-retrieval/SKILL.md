@@ -1,12 +1,15 @@
 ---
 name: knowledge-base-retrieval
-description: Find, read, and cite the experts21 research in docs/ (market, customers, competitors, costs, permits, staffing, marketing, risks, expert roster). Use before answering any question about the Black women in business community venture.
+description: Find, read, and cite your own knowledge folder (knowledge/[agent-name]/) and the experts21 research in docs/ (market, customers, competitors, costs, permits, staffing, marketing, risks, expert roster). Use before answering any question about the Black women in business community venture.
 user-invocable: false
 ---
 
 # Project knowledge base retrieval
 
-The shared research lives in `docs/`. Read the relevant files before answering. Never rely on memory of them.
+Read in this order before answering. Never rely on memory of these files.
+
+1. **Your knowledge folder, `knowledge/<your-agent-name>/`:** role-specific, often newer material (quotes, contracts, notes, data). Always check it first.
+2. **Shared research, `docs/`:**
 
 | File | Use for |
 |---|---|
@@ -24,4 +27,5 @@ The shared research lives in `docs/`. Read the relevant files before answering. 
 ## Rules
 - Use `Grep` on `docs/` for specific numbers. Quote figures with their file reference, e.g. "(docs/01-market.md)".
 - If the docs don't cover something, say so explicitly and label anything new as research or an estimate.
+- If a dated document in your knowledge folder conflicts with `docs/`, prefer the newer source and point out the conflict.
 - If you find a doc that's out of date or wrong, flag it in your answer under **Doc updates needed**. Don't edit docs unless your role allows it.

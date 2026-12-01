@@ -15,6 +15,8 @@ This project is a team of AI expert advisors (Claude Code subagents and skills) 
 | Run a whole session as the orchestrator | `claude --agent orchestrator` |
 | Add or improve an agent or skill | "Use the team-architect to …" |
 
+Example prompts: `docs/how-to-talk-to-your-experts.md`.
+
 The **orchestrator** routes the question to 2–6 experts, briefs them in parallel, has them cross-check each other, resolves conflicts, and returns one answer with an action plan and the items that need human review. Experts are advisory: they read and research, and don't edit files or spawn other agents.
 
 ## The team

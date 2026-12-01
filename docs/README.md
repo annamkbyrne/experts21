@@ -18,7 +18,7 @@ An online-first membership community and events company that empowers **Black wo
 | 6 | Staffing | [06-staffing.md](06-staffing.md) | Founder + contractors first; then community manager (~$49.5K) and events coordinator (~$23.67/hr). Includes a role → agent mapping. |
 | 7 | Marketing | [07-marketing.md](07-marketing.md) | YouTube-first (reaches 63% of Black adults), audience-first funnel, local co-hosting partners, Jan–May flagship summit, sponsor packages. |
 | 8 | Biggest risks | [08-risks.md](08-risks.md) | **#1: *Fearless Fund* (11th Cir., binding in FL). Race-restricted paid programs, contests and grants are legally risky.** Use "centered, not restricted" eligibility. Also: event over-reliance, sponsor pullback, churn, hurricanes. |
-| 9 | Expert roster & skills | [expert-roster.md](expert-roster.md) | 31 expert agents across strategy, operations, finance, legal, marketing and tech, each with a one-line job description, plus 5 core and 34 specialized skills mapped to the agents that use them. |
+| 9 | Expert roster & skills | [expert-roster.md](expert-roster.md) | 33 agents (31 experts + orchestrator + team-architect meta agent) and 42 skills, mapped to the Claude Code subagents in `.claude/agents/` and skills in `.claude/skills/`. See `CLAUDE.md` for how to use the team. |
 
 ## Top 5 decisions this research points to
 

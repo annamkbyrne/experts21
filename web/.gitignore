@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.netlify/
+# generated at build time from the repo's agents, skills, knowledge and docs
+src/generated/
+server/generated/

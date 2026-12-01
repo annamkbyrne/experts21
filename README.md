@@ -8,3 +8,4 @@ Research and an AI expert advisory team for a business that empowers Black women
 - Example prompts: [docs/how-to-talk-to-your-experts.md](docs/how-to-talk-to-your-experts.md)
 - Agent brains & personalities: [docs/agent-brains.md](docs/agent-brains.md)
 - Per-agent knowledge folders: [knowledge/](knowledge/README.md)
+- **Web app** to chat with the experts (React + Netlify Functions): [web/README.md](web/README.md). Deploy steps are inside; Netlify builds it from `netlify.toml` with no extra settings.

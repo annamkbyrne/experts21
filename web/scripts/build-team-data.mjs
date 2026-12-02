@@ -164,6 +164,11 @@ async function main() {
   await mkdir(path.join(WEB, "src", "generated"), { recursive: true });
   await mkdir(path.join(WEB, "server", "generated"), { recursive: true });
   await writeFile(path.join(WEB, "src", "generated", "agents.json"), JSON.stringify(publicAgents, null, 2));
+  await writeFile(path.join(WEB, "src", "generated", "meta.json"), JSON.stringify({
+    skills: Object.keys(skills).length, docs: docs.length,
+    experts: publicAgents.filter((x) => x.name !== "orchestrator" && x.name !== "team-architect").length,
+    models: [...new Set(publicAgents.map((x) => x.modelAlias))].length,
+  }, null, 2));
   await writeFile(path.join(WEB, "server", "generated", "team.json"),
     JSON.stringify({ generatedFrom: "experts21 repo", agents: privateAgents, skills, docs }));
 

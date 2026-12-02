@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import agentsData from "./generated/agents.json";
+import meta from "./generated/meta.json";
 import {
   AuthError, CUT_OFF_NOTE, getPassword, routeQuestion, setPassword, streamNdjson,
   type ChatTurn, type PublicAgent,
@@ -36,6 +37,34 @@ const Markdown = ({ text }: { text: string }) => (
 );
 const ModelBadge = ({ alias }: { alias: string }) => <span className={`badge badge-${alias}`} title={`Model: ${alias}`}>{alias}</span>;
 
+const PILLARS = ["Capital", "Customers", "Community", "Credibility", "Care"];
+/** Decorative ticker band (Create & Cultivate-style). Hidden from screen readers; stops for reduced motion. */
+const Ticker = () => {
+  const items = [...PILLARS, "Every stage", "Palm Beach roots", "Global community"];
+  const run = items.map((w, i) => <span key={i}>{w}<i>✦</i></span>);
+  return (
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker-track">{run}{run}</div>
+    </div>
+  );
+};
+
+const TEAM_PROMPTS = [
+  "Should our first Palm Beach County event be free or $35?",
+  "Build our 90-day launch plan with a $15,000 budget.",
+  "Design a sponsor-funded pitch competition that stays legal in Florida.",
+  "Recommend our membership tiers and prices for launch.",
+];
+
+/** Starter prompts for one expert, built from the "Use for …" part of its description. */
+function starterPrompts(a: PublicAgent): string[] {
+  const topics = (a.description.split(". Use for ")[1] ?? "").replace(/\.$/, "").split(/,\s*/).filter(Boolean);
+  return topics.slice(0, 3).map((topic) => {
+    const clean = topic.replace(/^'|'$/g, "");
+    return `${clean.charAt(0).toUpperCase()}${clean.slice(1)}: where should we start?`;
+  });
+}
+
 export default function App() {
   const initial = useMemo(loadStore, []);
   const [selected, setSelected] = useState<string>(TEAM);
@@ -47,6 +76,8 @@ export default function App() {
   const [needPassword, setNeedPassword] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const usePrompt = (text: string) => { setInput(text); inputRef.current?.focus(); };
   const abortRef = useRef<Record<string, AbortController>>({});
 
   useEffect(() => { localStorage.setItem(STORE_KEY, JSON.stringify({ chats, team })); }, [chats, team]);
@@ -166,12 +197,12 @@ export default function App() {
     <div className={`app ${sidebarOpen ? "sidebar-open" : ""}`}>
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-title">experts21</div>
+          <div className="brand-title">experts<span>21</span></div>
           <div className="brand-sub">Your advisory team for Black women in business</div>
         </div>
 
         <button className={`team-card ${selected === TEAM ? "active" : ""}`} onClick={() => choose(TEAM)}>
-          <div className="team-card-title">Ask the whole team</div>
+          <div className="team-card-title">Ask the whole team <span aria-hidden="true">→</span></div>
           <div className="team-card-sub">
             {ORCHESTRATOR?.firstName ?? "The orchestrator"} picks the right experts and combines their answers{" "}
             {ORCHESTRATOR && <ModelBadge alias={ORCHESTRATOR.modelAlias} />}
@@ -203,6 +234,7 @@ export default function App() {
       </aside>
 
       <main className="main">
+        <Ticker />
         <header className="chat-header">
           <button className="menu" onClick={() => setSidebarOpen((o) => !o)} aria-label="Show experts">☰</button>
           {agent ? (
@@ -224,10 +256,18 @@ export default function App() {
             </div>
           ) : (
             <div className="who">
-              <div className="who-name">Ask the whole team</div>
-              <div className="who-meta">
-                {ORCHESTRATOR?.firstName} chooses 2–5 experts, they answer in parallel, and {ORCHESTRATOR?.firstName} writes one combined answer.
-                Team answers take a minute or two and cost more than asking one expert.
+              <div className="who-line">
+                {ORCHESTRATOR && <span className={`avatar big c-${ORCHESTRATOR.color}`}>{ORCHESTRATOR.firstName[0]}</span>}
+                <div>
+                  <div className="who-name">
+                    {ORCHESTRATOR?.firstName ?? "Orchestrator"} <span className="who-title">· {ORCHESTRATOR?.title ?? "Expert Team Orchestrator"}</span>{" "}
+                    {ORCHESTRATOR && <ModelBadge alias={ORCHESTRATOR.modelAlias} />}
+                  </div>
+                  <div className="who-meta">
+                    Chooses 2–5 experts, runs them in parallel, and writes one combined answer. Team answers take a minute or two
+                    and cost more than asking one expert.
+                  </div>
+                </div>
               </div>
             </div>
           )}
@@ -236,8 +276,16 @@ export default function App() {
 
         <section className="messages">
           {agent && !messages.length && (
-            <div className="empty">
-              <p>Ask {agent.firstName} anything about {agent.description.split(". Use for ")[1]?.replace(/\.$/, "") ?? "their area"}.</p>
+            <div className="hero hero-agent">
+              <div className="eyebrow">{agent.department} · {agent.id}</div>
+              <h1 className="display">{agent.firstName}</h1>
+              <p className="hero-lede">{agent.title}</p>
+              <p className="hero-voice">“{agent.voice}”</p>
+              <div className="chips">
+                {starterPrompts(agent).map((p) => (
+                  <button key={p} className="chip" onClick={() => usePrompt(p)}>{p} <span aria-hidden="true">→</span></button>
+                ))}
+              </div>
             </div>
           )}
           {agent && messages.map((m, i) => (
@@ -251,8 +299,23 @@ export default function App() {
           ))}
 
           {!agent && !team.length && (
-            <div className="empty">
-              <p>Try: “Build our 90-day launch plan with a $15,000 budget” or “Design a sponsor-funded pitch competition that stays legal in Florida.”</p>
+            <div className="hero">
+              <div className="eyebrow">Your advisory team · Black women in business, every stage</div>
+              <h1 className="display">Ask the<br />whole team</h1>
+              <p className="hero-lede">
+                {ORCHESTRATOR?.firstName} picks the right experts, they answer side by side, and you get one combined answer
+                with an action plan.
+              </p>
+              <div className="stats">
+                <div><b>{meta.experts}</b><span>Experts</span></div>
+                <div><b>{meta.skills}</b><span>Skills</span></div>
+                <div><b>{meta.models}</b><span>Brains</span></div>
+              </div>
+              <div className="chips">
+                {TEAM_PROMPTS.map((p) => (
+                  <button key={p} className="chip" onClick={() => usePrompt(p)}>{p} <span aria-hidden="true">→</span></button>
+                ))}
+              </div>
             </div>
           )}
           {!agent && team.map((t, i) => (
@@ -293,15 +356,16 @@ export default function App() {
 
         <form className="composer" onSubmit={submit}>
           <textarea
+            ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }}
             placeholder={agent ? `Message ${agent.firstName}…` : "Ask the whole team…"}
-            rows={2}
+            rows={1}
           />
           {isBusy
             ? <button type="button" className="stop" onClick={() => abortRef.current[selected]?.abort()}>Stop</button>
-            : <button type="submit" disabled={!input.trim()}>Send</button>}
+            : <button type="submit" disabled={!input.trim()} aria-label="Send">{agent ? "Send" : "Ask"} <span aria-hidden="true">→</span></button>}
         </form>
         <div className="footnote">Advice from AI experts is research, not legal, tax or financial advice. Confirm important decisions with a professional.</div>
       </main>

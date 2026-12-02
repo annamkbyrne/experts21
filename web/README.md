@@ -75,6 +75,15 @@ Ask the whole team:
 - **Differences from Claude Code:** in the web app, experts can't browse the web, read files, or start other agents. Everything they'd normally read (docs, skills, knowledge folder) is already in their prompt, and they tag time-sensitive facts they can't verify as [Unverified]. The team-architect can suggest changes to agents but can't make them; use Claude Code for that.
 - **Conversations** are saved in your browser's local storage only. "New chat" clears the current one.
 
+## Design
+
+Editorial "blush and noir", inspired by Create & Cultivate and Squarespace:
+- a black sidebar with thin white type and outline model badges
+- a blush main area with a hot-pink ticker and big condensed display headlines
+- a bordered stats row, pill buttons and chips, rounded cards, and a pill composer with an arrow button
+
+Fonts (Anton for display, Inter Tight for text) are bundled with the app via Fontsource (SIL Open Font License), so the site makes no requests to Google Fonts. Colours and fonts live in CSS variables at the top of `web/src/styles.css`. The ticker stops moving for visitors who prefer reduced motion.
+
 ## Costs (estimates)
 
 Every request sends the agent's full context: about **31K–45K input tokens** (the shared docs are about 28K of that). The table is per message, at current API prices:
